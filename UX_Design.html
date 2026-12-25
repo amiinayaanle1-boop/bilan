@@ -1,0 +1,1063 @@
+<!DOCTYPE html>
+<html lang="so">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Xiddigta Maryaha — Tifatirka Caanka ah</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0A1628;
+    --gold: #C9A84C;
+    --gold-light: #E8C96A;
+    --cream: #F8F4EE;
+    --soft: #D6C9B4;
+    --dark2: #12243A;
+    --text-dark: #1a1a2e;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Lato', sans-serif;
+    background: var(--navy);
+    color: var(--cream);
+    overflow-x: hidden;
+  }
+
+  /* ---- NAV ---- */
+  nav {
+    position: fixed; top: 0; width: 100%; z-index: 100;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 1.2rem 4rem;
+    background: rgba(10,22,40,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(201,168,76,0.25);
+  }
+  .logo {
+    font-family: 'Cinzel', serif;
+    font-size: 1.5rem;
+    color: var(--gold);
+    letter-spacing: 2px;
+  }
+  .logo span { color: var(--cream); }
+  nav ul { list-style: none; display: flex; gap: 2.5rem; }
+  nav ul a {
+    color: var(--soft);
+    text-decoration: none;
+    font-size: 0.88rem;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    transition: color 0.3s;
+  }
+  nav ul a:hover { color: var(--gold); }
+  .nav-btn {
+    background: var(--gold);
+    color: var(--navy);
+    padding: 0.6rem 1.6rem;
+    border: none;
+    font-family: 'Cinzel', serif;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: background 0.3s;
+  }
+  .nav-btn:hover { background: var(--gold-light); }
+
+  /* ---- HERO ---- */
+  .hero {
+    min-height: 100vh;
+    display: flex; align-items: center;
+    padding: 0 4rem;
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(135deg, #0A1628 0%, #12243A 60%, #0d1f35 100%);
+  }
+
+  .hero-bg-pattern {
+    position: absolute; inset: 0;
+    background-image:
+      repeating-linear-gradient(45deg, transparent, transparent 40px, rgba(201,168,76,0.03) 40px, rgba(201,168,76,0.03) 41px),
+      repeating-linear-gradient(-45deg, transparent, transparent 40px, rgba(201,168,76,0.03) 40px, rgba(201,168,76,0.03) 41px);
+    pointer-events: none;
+  }
+
+  .hero-content { z-index: 2; max-width: 600px; }
+  .hero-eyebrow {
+    color: var(--gold);
+    font-size: 0.8rem;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+    font-weight: 700;
+  }
+  .hero h1 {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(2.8rem, 5vw, 4.2rem);
+    line-height: 1.1;
+    margin-bottom: 1.5rem;
+    color: var(--cream);
+  }
+  .hero h1 em {
+    font-style: normal;
+    color: var(--gold);
+  }
+  .hero p {
+    font-size: 1.1rem;
+    line-height: 1.8;
+    color: var(--soft);
+    max-width: 480px;
+    margin-bottom: 2.5rem;
+  }
+  .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--gold);
+    color: var(--navy);
+    padding: 0.9rem 2.2rem;
+    border: none;
+    font-family: 'Cinzel', serif;
+    font-weight: 700;
+    font-size: 0.9rem;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: all 0.3s;
+    text-decoration: none;
+    display: inline-block;
+  }
+  .btn-primary:hover { background: var(--gold-light); transform: translateY(-2px); }
+  .btn-outline {
+    background: transparent;
+    color: var(--gold);
+    padding: 0.9rem 2.2rem;
+    border: 1.5px solid var(--gold);
+    font-family: 'Cinzel', serif;
+    font-size: 0.9rem;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: all 0.3s;
+    text-decoration: none;
+    display: inline-block;
+  }
+  .btn-outline:hover { background: var(--gold); color: var(--navy); }
+
+  /* ---- 3D FABRIC SCENE ---- */
+  .fabric-scene {
+    position: absolute;
+    right: -2rem; top: 50%;
+    transform: translateY(-50%);
+    width: 500px; height: 500px;
+    perspective: 900px;
+    z-index: 2;
+  }
+
+  .fabric-card {
+    width: 100%; height: 100%;
+    position: relative;
+    transform-style: preserve-3d;
+    animation: fabricFloat 8s ease-in-out infinite;
+  }
+
+  @keyframes fabricFloat {
+    0%   { transform: rotateX(8deg) rotateY(-18deg) rotateZ(2deg); }
+    25%  { transform: rotateX(-5deg) rotateY(12deg) rotateZ(-2deg); }
+    50%  { transform: rotateX(10deg) rotateY(20deg) rotateZ(3deg); }
+    75%  { transform: rotateX(-8deg) rotateY(-10deg) rotateZ(-1deg); }
+    100% { transform: rotateX(8deg) rotateY(-18deg) rotateZ(2deg); }
+  }
+
+  .fabric-layer {
+    position: absolute;
+    border-radius: 8px;
+    transform-style: preserve-3d;
+  }
+
+  /* Main fabric piece */
+  .fl-1 {
+    width: 280px; height: 340px;
+    top: 80px; left: 110px;
+    background: linear-gradient(135deg, #8B2252 0%, #6B1B41 40%, #A0305F 70%, #7A2050 100%);
+    box-shadow:
+      0 30px 80px rgba(0,0,0,0.6),
+      inset 0 1px 0 rgba(255,255,255,0.15),
+      inset 0 -1px 0 rgba(0,0,0,0.3);
+    transform: translateZ(40px) rotateX(5deg);
+    overflow: hidden;
+  }
+  .fl-1::before {
+    content: '';
+    position: absolute; inset: 0;
+    background:
+      repeating-linear-gradient(0deg, transparent, transparent 12px, rgba(255,255,255,0.06) 12px, rgba(255,255,255,0.06) 13px),
+      repeating-linear-gradient(90deg, transparent, transparent 12px, rgba(255,255,255,0.06) 12px, rgba(255,255,255,0.06) 13px);
+  }
+  .fl-1::after {
+    content: '';
+    position: absolute; inset: 0;
+    background: repeating-linear-gradient(
+      45deg,
+      transparent, transparent 8px,
+      rgba(201,168,76,0.08) 8px, rgba(201,168,76,0.08) 9px
+    );
+  }
+
+  /* Second fabric */
+  .fl-2 {
+    width: 240px; height: 300px;
+    top: 30px; left: 60px;
+    background: linear-gradient(120deg, #1a4a5c 0%, #0d3347 50%, #1e5568 100%);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+    transform: translateZ(-10px) rotateX(-3deg) rotateY(8deg);
+    overflow: hidden;
+  }
+  .fl-2::before {
+    content: '';
+    position: absolute; inset: 0;
+    background:
+      repeating-linear-gradient(30deg, transparent, transparent 10px, rgba(255,255,255,0.05) 10px, rgba(255,255,255,0.05) 11px),
+      repeating-linear-gradient(-30deg, transparent, transparent 10px, rgba(255,255,255,0.05) 10px, rgba(255,255,255,0.05) 11px);
+  }
+
+  /* Third fabric */
+  .fl-3 {
+    width: 200px; height: 260px;
+    top: 160px; left: 230px;
+    background: linear-gradient(160deg, #C9A84C 0%, #A07830 40%, #E8C96A 70%, #B8922A 100%);
+    box-shadow: 0 25px 70px rgba(0,0,0,0.4);
+    transform: translateZ(80px) rotateX(-8deg) rotateY(-5deg);
+    overflow: hidden;
+  }
+  .fl-3::before {
+    content: '';
+    position: absolute; inset: 0;
+    background:
+      repeating-linear-gradient(60deg, transparent, transparent 6px, rgba(255,255,255,0.1) 6px, rgba(255,255,255,0.1) 7px),
+      repeating-linear-gradient(-60deg, transparent, transparent 6px, rgba(255,255,255,0.1) 6px, rgba(255,255,255,0.1) 7px);
+  }
+
+  /* Fold shadow effect on fl-1 */
+  .fabric-fold {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 80px;
+    background: linear-gradient(to bottom, transparent, rgba(0,0,0,0.4));
+    pointer-events: none;
+  }
+
+  /* Shimmer animation */
+  .fl-1, .fl-2, .fl-3 {
+    animation-fill-mode: both;
+  }
+  .shimmer-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(105deg, transparent 40%, rgba(255,255,255,0.12) 50%, transparent 60%);
+    background-size: 200% 100%;
+    animation: shimmer 4s ease-in-out infinite;
+  }
+  @keyframes shimmer {
+    0% { background-position: -200% 0; }
+    100% { background-position: 200% 0; }
+  }
+
+  /* Floating particles */
+  .particle {
+    position: absolute;
+    border-radius: 50%;
+    background: var(--gold);
+    opacity: 0;
+    animation: particleFly 6s ease-in-out infinite;
+  }
+  @keyframes particleFly {
+    0%   { opacity: 0; transform: translateY(0) scale(0); }
+    20%  { opacity: 0.7; transform: translateY(-30px) scale(1); }
+    80%  { opacity: 0.3; transform: translateY(-120px) scale(0.5); }
+    100% { opacity: 0; transform: translateY(-160px) scale(0); }
+  }
+  .p1 { width:4px;height:4px; left:150px; bottom:100px; animation-delay:0s; }
+  .p2 { width:3px;height:3px; left:220px; bottom:80px; animation-delay:1.5s; }
+  .p3 { width:5px;height:5px; left:300px; bottom:120px; animation-delay:3s; }
+  .p4 { width:3px;height:3px; left:180px; bottom:60px; animation-delay:4.5s; }
+
+  /* Stats strip */
+  .stats-strip {
+    background: rgba(201,168,76,0.08);
+    border-top: 1px solid rgba(201,168,76,0.2);
+    border-bottom: 1px solid rgba(201,168,76,0.2);
+    padding: 2rem 4rem;
+    display: flex;
+    justify-content: center;
+    gap: 5rem;
+  }
+  .stat { text-align: center; }
+  .stat-num {
+    font-family: 'Cinzel', serif;
+    font-size: 2.2rem;
+    color: var(--gold);
+    font-weight: 700;
+  }
+  .stat-label {
+    font-size: 0.78rem;
+    color: var(--soft);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-top: 0.3rem;
+  }
+
+  /* ---- FABRICS SECTION ---- */
+  .section {
+    padding: 6rem 4rem;
+  }
+  .section-header {
+    text-align: center;
+    margin-bottom: 4rem;
+  }
+  .section-eyebrow {
+    color: var(--gold);
+    font-size: 0.78rem;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    font-weight: 700;
+    margin-bottom: 1rem;
+  }
+  .section-title {
+    font-family: 'Cinzel', serif;
+    font-size: 2.4rem;
+    color: var(--cream);
+    margin-bottom: 1rem;
+  }
+  .section-sub {
+    color: var(--soft);
+    font-size: 1rem;
+    max-width: 500px;
+    margin: 0 auto;
+    line-height: 1.7;
+  }
+
+  /* Product grid */
+  .products-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .product-card {
+    background: var(--dark2);
+    border: 1px solid rgba(201,168,76,0.15);
+    overflow: hidden;
+    position: relative;
+    transition: transform 0.4s, box-shadow 0.4s;
+    cursor: pointer;
+  }
+  .product-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.5), 0 0 0 1px rgba(201,168,76,0.3);
+  }
+
+  /* 3D fabric preview inside card */
+  .fabric-preview {
+    height: 220px;
+    position: relative;
+    overflow: hidden;
+    perspective: 600px;
+  }
+  .fabric-3d {
+    position: absolute;
+    inset: 0;
+    transform-style: preserve-3d;
+    transition: transform 0.6s ease;
+  }
+  .product-card:hover .fabric-3d {
+    transform: rotateX(12deg) rotateY(15deg) scale(1.05);
+  }
+
+  .f3d-base {
+    position: absolute;
+    width: 100%; height: 100%;
+    border-radius: 0;
+  }
+  .f3d-layer {
+    position: absolute;
+    border-radius: 4px;
+    overflow: hidden;
+  }
+
+  /* Card 1 - Diric */
+  .card1 .f3d-base { background: linear-gradient(135deg, #6B1B41, #8B2252, #6B1B41); }
+  .card1 .f3d-layer:nth-child(1) {
+    top: 15%; left: 10%; width: 60%; height: 75%;
+    background: linear-gradient(120deg, #A0305F, #7A2050);
+    transform: translateZ(20px);
+    box-shadow: 5px 8px 25px rgba(0,0,0,0.5);
+  }
+  .card1 .f3d-layer:nth-child(1)::before {
+    content: ''; position: absolute; inset: 0;
+    background: repeating-linear-gradient(45deg, transparent, transparent 6px, rgba(255,255,255,0.08) 6px, rgba(255,255,255,0.08) 7px);
+  }
+  .card1 .f3d-layer:nth-child(2) {
+    top: 10%; right: 5%; width: 45%; height: 60%;
+    background: linear-gradient(120deg, #C92060, #A01848);
+    transform: translateZ(35px) rotateY(-5deg);
+    box-shadow: 8px 12px 30px rgba(0,0,0,0.6);
+  }
+
+  /* Card 2 - Macawis */
+  .card2 .f3d-base { background: linear-gradient(135deg, #0d3347, #1a4a5c, #0d3347); }
+  .card2 .f3d-layer:nth-child(1) {
+    top: 10%; left: 8%; width: 65%; height: 80%;
+    background: linear-gradient(120deg, #1e5568, #0d3347);
+    transform: translateZ(15px);
+    box-shadow: 5px 8px 25px rgba(0,0,0,0.5);
+  }
+  .card2 .f3d-layer:nth-child(1)::before {
+    content: ''; position: absolute; inset: 0;
+    background: repeating-linear-gradient(90deg, transparent, transparent 10px, rgba(255,255,255,0.07) 10px, rgba(255,255,255,0.07) 11px);
+  }
+  .card2 .f3d-layer:nth-child(2) {
+    bottom: 8%; right: 6%; width: 50%; height: 55%;
+    background: linear-gradient(120deg, #245e72, #164353);
+    transform: translateZ(30px) rotateX(5deg);
+    box-shadow: 6px 10px 28px rgba(0,0,0,0.5);
+  }
+
+  /* Card 3 - Shaash */
+  .card3 .f3d-base { background: linear-gradient(135deg, #2d1a4a, #3d2560, #2d1a4a); }
+  .card3 .f3d-layer:nth-child(1) {
+    top: 8%; left: 5%; width: 70%; height: 85%;
+    background: linear-gradient(120deg, #4a3070, #2d1a50);
+    transform: translateZ(18px);
+    box-shadow: 5px 8px 25px rgba(0,0,0,0.5);
+  }
+  .card3 .f3d-layer:nth-child(1)::before {
+    content: ''; position: absolute; inset: 0;
+    background:
+      repeating-linear-gradient(30deg, transparent, transparent 8px, rgba(255,255,255,0.06) 8px, rgba(255,255,255,0.06) 9px),
+      repeating-linear-gradient(-30deg, transparent, transparent 8px, rgba(255,255,255,0.06) 8px, rgba(255,255,255,0.06) 9px);
+  }
+  .card3 .f3d-layer:nth-child(2) {
+    top: 18%; right: 4%; width: 52%; height: 60%;
+    background: linear-gradient(120deg, #6040A0, #4a2d80);
+    transform: translateZ(36px) rotateY(-8deg) rotateX(-3deg);
+    box-shadow: 8px 12px 32px rgba(0,0,0,0.6);
+  }
+
+  /* Card 4 - Garbisaar */
+  .card4 .f3d-base { background: linear-gradient(135deg, #2a1800, #3d2500, #2a1800); }
+  .card4 .f3d-layer:nth-child(1) {
+    top: 12%; left: 6%; width: 62%; height: 78%;
+    background: linear-gradient(120deg, #C9A84C, #A07830);
+    transform: translateZ(22px);
+    box-shadow: 5px 8px 25px rgba(0,0,0,0.5);
+  }
+  .card4 .f3d-layer:nth-child(1)::before {
+    content: ''; position: absolute; inset: 0;
+    background: repeating-linear-gradient(60deg, transparent, transparent 5px, rgba(255,255,255,0.12) 5px, rgba(255,255,255,0.12) 6px);
+  }
+  .card4 .f3d-layer:nth-child(2) {
+    bottom: 10%; right: 4%; width: 48%; height: 52%;
+    background: linear-gradient(120deg, #E8C96A, #C9A84C);
+    transform: translateZ(40px) rotateX(6deg);
+    box-shadow: 8px 12px 30px rgba(0,0,0,0.55);
+  }
+
+  /* Card 5 - Baati */
+  .card5 .f3d-base { background: linear-gradient(135deg, #1a3020, #243d28, #1a3020); }
+  .card5 .f3d-layer:nth-child(1) {
+    top: 10%; left: 7%; width: 65%; height: 80%;
+    background: linear-gradient(120deg, #2d5038, #1c3824);
+    transform: translateZ(16px);
+    box-shadow: 5px 8px 25px rgba(0,0,0,0.5);
+  }
+  .card5 .f3d-layer:nth-child(1)::before {
+    content: ''; position: absolute; inset: 0;
+    background: repeating-linear-gradient(0deg, transparent, transparent 8px, rgba(255,255,255,0.07) 8px, rgba(255,255,255,0.07) 9px);
+  }
+  .card5 .f3d-layer:nth-child(2) {
+    top: 5%; right: 5%; width: 50%; height: 65%;
+    background: linear-gradient(120deg, #3a6045, #284830);
+    transform: translateZ(32px) rotateY(-6deg);
+    box-shadow: 7px 11px 28px rgba(0,0,0,0.55);
+  }
+
+  /* Card 6 - Koofiyad */
+  .card6 .f3d-base { background: linear-gradient(135deg, #1a0a00, #2d1500, #1a0a00); }
+  .card6 .f3d-layer:nth-child(1) {
+    top: 10%; left: 8%; width: 62%; height: 75%;
+    background: linear-gradient(120deg, #8B4513, #6B3410);
+    transform: translateZ(20px);
+    box-shadow: 5px 8px 25px rgba(0,0,0,0.5);
+  }
+  .card6 .f3d-layer:nth-child(1)::before {
+    content: ''; position: absolute; inset: 0;
+    background: repeating-linear-gradient(45deg, transparent, transparent 7px, rgba(255,255,255,0.09) 7px, rgba(255,255,255,0.09) 8px);
+  }
+  .card6 .f3d-layer:nth-child(2) {
+    bottom: 5%; right: 5%; width: 55%; height: 58%;
+    background: linear-gradient(120deg, #A0521A, #7a3e14);
+    transform: translateZ(38px) rotateX(4deg) rotateY(-4deg);
+    box-shadow: 8px 12px 30px rgba(0,0,0,0.6);
+  }
+
+  /* common shimmer on all layers */
+  .f3d-layer::after {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(105deg, transparent 30%, rgba(255,255,255,0.12) 50%, transparent 70%);
+    background-size: 200% 100%;
+    animation: shimmer2 3s ease-in-out infinite;
+  }
+  @keyframes shimmer2 {
+    0%   { background-position: -200% 0; }
+    100% { background-position: 200% 0; }
+  }
+
+  .product-info {
+    padding: 1.5rem;
+    border-top: 1px solid rgba(201,168,76,0.12);
+  }
+  .product-badge {
+    font-size: 0.68rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+  }
+  .product-name {
+    font-family: 'Cinzel', serif;
+    font-size: 1.2rem;
+    color: var(--cream);
+    margin-bottom: 0.4rem;
+  }
+  .product-desc {
+    font-size: 0.85rem;
+    color: var(--soft);
+    line-height: 1.6;
+    margin-bottom: 1rem;
+  }
+  .product-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .product-price {
+    font-family: 'Cinzel', serif;
+    font-size: 1.1rem;
+    color: var(--gold);
+  }
+  .product-price span { font-size: 0.7rem; color: var(--soft); font-family: 'Lato', sans-serif; }
+  .add-btn {
+    background: transparent;
+    border: 1px solid var(--gold);
+    color: var(--gold);
+    padding: 0.45rem 1rem;
+    font-size: 0.78rem;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: all 0.3s;
+    font-family: 'Lato', sans-serif;
+  }
+  .add-btn:hover { background: var(--gold); color: var(--navy); }
+
+  /* ---- WHY US ---- */
+  .why-section {
+    background: var(--dark2);
+    border-top: 1px solid rgba(201,168,76,0.1);
+    border-bottom: 1px solid rgba(201,168,76,0.1);
+  }
+  .why-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 0;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+  .why-item {
+    padding: 3rem 2.5rem;
+    border-right: 1px solid rgba(201,168,76,0.1);
+    text-align: center;
+    transition: background 0.3s;
+  }
+  .why-item:last-child { border-right: none; }
+  .why-item:hover { background: rgba(201,168,76,0.05); }
+  .why-icon {
+    font-size: 2.2rem;
+    margin-bottom: 1rem;
+    display: block;
+  }
+  .why-title {
+    font-family: 'Cinzel', serif;
+    font-size: 1rem;
+    color: var(--gold);
+    margin-bottom: 0.7rem;
+  }
+  .why-text { font-size: 0.88rem; color: var(--soft); line-height: 1.7; }
+
+  /* ---- TESTIMONIALS ---- */
+  .testimonials {
+    padding: 6rem 4rem;
+    text-align: center;
+  }
+  .testi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+    max-width: 1000px;
+    margin: 3rem auto 0;
+  }
+  .testi-card {
+    background: var(--dark2);
+    border: 1px solid rgba(201,168,76,0.12);
+    padding: 2rem;
+    text-align: left;
+    position: relative;
+  }
+  .testi-quote {
+    font-size: 2rem;
+    color: var(--gold);
+    opacity: 0.4;
+    font-family: 'Cinzel', serif;
+    line-height: 1;
+    margin-bottom: 0.5rem;
+  }
+  .testi-text {
+    font-size: 0.92rem;
+    color: var(--soft);
+    line-height: 1.7;
+    margin-bottom: 1.5rem;
+    font-style: italic;
+  }
+  .testi-author { display: flex; align-items: center; gap: 1rem; }
+  .testi-avatar {
+    width: 42px; height: 42px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--gold), var(--navy));
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Cinzel', serif;
+    font-size: 1rem;
+    color: var(--cream);
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+  .testi-name {
+    font-family: 'Cinzel', serif;
+    font-size: 0.9rem;
+    color: var(--cream);
+  }
+  .testi-city {
+    font-size: 0.78rem;
+    color: var(--gold);
+    letter-spacing: 1px;
+    margin-top: 0.2rem;
+  }
+
+  /* ---- CONTACT ---- */
+  .contact-section {
+    background: linear-gradient(135deg, #0d1f35 0%, var(--navy) 100%);
+    padding: 6rem 4rem;
+    display: flex;
+    align-items: center;
+    gap: 4rem;
+    flex-wrap: wrap;
+    border-top: 1px solid rgba(201,168,76,0.15);
+  }
+  .contact-left { flex: 1; min-width: 280px; }
+  .contact-right { flex: 1; min-width: 280px; }
+  .contact-left h2 {
+    font-family: 'Cinzel', serif;
+    font-size: 2.2rem;
+    color: var(--cream);
+    margin-bottom: 1.2rem;
+    line-height: 1.2;
+  }
+  .contact-left h2 em { font-style: normal; color: var(--gold); }
+  .contact-left p { color: var(--soft); line-height: 1.8; margin-bottom: 2rem; }
+  .contact-info { display: flex; flex-direction: column; gap: 0.8rem; }
+  .contact-row {
+    display: flex; align-items: center; gap: 0.8rem;
+    font-size: 0.9rem; color: var(--soft);
+  }
+  .contact-row span:first-child { font-size: 1.2rem; }
+  .contact-form { display: flex; flex-direction: column; gap: 1rem; }
+  .contact-form input,
+  .contact-form textarea {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(201,168,76,0.2);
+    padding: 0.9rem 1.2rem;
+    color: var(--cream);
+    font-family: 'Lato', sans-serif;
+    font-size: 0.9rem;
+    outline: none;
+    transition: border-color 0.3s;
+    resize: vertical;
+  }
+  .contact-form input:focus,
+  .contact-form textarea:focus { border-color: var(--gold); }
+  .contact-form input::placeholder,
+  .contact-form textarea::placeholder { color: rgba(214,201,180,0.4); }
+  .contact-form textarea { min-height: 120px; }
+
+  /* ---- FOOTER ---- */
+  footer {
+    background: #070F1C;
+    padding: 3rem 4rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+    border-top: 1px solid rgba(201,168,76,0.1);
+  }
+  .footer-logo {
+    font-family: 'Cinzel', serif;
+    font-size: 1.3rem;
+    color: var(--gold);
+    letter-spacing: 2px;
+  }
+  .footer-links { display: flex; gap: 2rem; }
+  .footer-links a {
+    color: var(--soft);
+    text-decoration: none;
+    font-size: 0.82rem;
+    letter-spacing: 1px;
+    transition: color 0.3s;
+  }
+  .footer-links a:hover { color: var(--gold); }
+  .footer-copy { font-size: 0.78rem; color: rgba(214,201,180,0.4); }
+
+  /* scrollbar */
+  ::-webkit-scrollbar { width: 5px; }
+  ::-webkit-scrollbar-track { background: var(--navy); }
+  ::-webkit-scrollbar-thumb { background: rgba(201,168,76,0.3); }
+
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.5rem; }
+    nav ul { display: none; }
+    .hero { padding: 6rem 1.5rem 2rem; }
+    .fabric-scene { display: none; }
+    .stats-strip { padding: 1.5rem; gap: 2rem; flex-wrap: wrap; }
+    .section { padding: 4rem 1.5rem; }
+    .why-item { border-right: none; border-bottom: 1px solid rgba(201,168,76,0.1); }
+    .testimonials { padding: 4rem 1.5rem; }
+    .contact-section { padding: 4rem 1.5rem; flex-direction: column; }
+    footer { padding: 2rem 1.5rem; flex-direction: column; text-align: center; }
+    .footer-links { flex-wrap: wrap; justify-content: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">Xiddigta <span>Maryaha</span></div>
+  <ul>
+    <li><a href="#products">Maryaha</a></li>
+    <li><a href="#why">Sababta</a></li>
+    <li><a href="#testimonials">Macaamiisha</a></li>
+    <li><a href="#contact">Xiriir</a></li>
+  </ul>
+  <button class="nav-btn">Dalbo Hadda</button>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg-pattern"></div>
+
+  <div class="hero-content">
+    <p class="hero-eyebrow">✦ Shirkadda Ugu Caansan Maryaha</p>
+    <h1>Maryaha <em>Qaaliiga</em> ah — Tayada aan La Kala Dheelin</h1>
+    <p>Waxaan keenaynaa maryaha ugu fiican dunida — xarir, suuf, iyo dhar kasta oo Soomaali ah. Qiimo jaban, tayo sare, garasho degdeg ah.</p>
+    <div class="hero-btns">
+      <a href="#products" class="btn-primary">Arag Maryaha</a>
+      <a href="#contact" class="btn-outline">Nala Xiriir</a>
+    </div>
+  </div>
+
+  <!-- 3D Fabric Display -->
+  <div class="fabric-scene">
+    <div class="fabric-card">
+      <!-- Background fabric -->
+      <div class="fabric-layer fl-2"></div>
+      <!-- Main fabric -->
+      <div class="fabric-layer fl-1">
+        <div class="shimmer-overlay"></div>
+        <div class="fabric-fold"></div>
+      </div>
+      <!-- Top fabric -->
+      <div class="fabric-layer fl-3">
+        <div class="shimmer-overlay"></div>
+      </div>
+      <!-- Particles -->
+      <div class="particle p1"></div>
+      <div class="particle p2"></div>
+      <div class="particle p3"></div>
+      <div class="particle p4"></div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-strip">
+  <div class="stat">
+    <div class="stat-num">500+</div>
+    <div class="stat-label">Nooc oo Maryaha</div>
+  </div>
+  <div class="stat">
+    <div class="stat-num">15K+</div>
+    <div class="stat-label">Macaamiil La Qanacsiyay</div>
+  </div>
+  <div class="stat">
+    <div class="stat-num">12</div>
+    <div class="stat-label">Sano oo Khibrad</div>
+  </div>
+  <div class="stat">
+    <div class="stat-num">24h</div>
+    <div class="stat-label">Garasho Gudaha Magaalada</div>
+  </div>
+</div>
+
+<!-- PRODUCTS -->
+<section class="section" id="products">
+  <div class="section-header">
+    <p class="section-eyebrow">✦ Badeecadayada</p>
+    <h2 class="section-title">Maryaha Xulashada ah</h2>
+    <p class="section-sub">Mid kasta oo maryaheena ah waxaa la soo doortay gacmaha khibradda leh — tayada ka hor wax kasta.</p>
+  </div>
+
+  <div class="products-grid">
+
+    <!-- 1 -->
+    <div class="product-card card1">
+      <div class="fabric-preview">
+        <div class="fabric-3d">
+          <div class="f3d-base"></div>
+          <div class="f3d-layer"></div>
+          <div class="f3d-layer"></div>
+        </div>
+      </div>
+      <div class="product-info">
+        <div class="product-badge">✦ Diric</div>
+        <div class="product-name">Xariir Cas-Diric</div>
+        <div class="product-desc">Xariir qaaliya ah oo leh midab cas qurux badan, ku habboon maamuuska iyo xafladaha.</div>
+        <div class="product-footer">
+          <div class="product-price">$85 <span>/ mitir</span></div>
+          <button class="add-btn">Dalbo</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2 -->
+    <div class="product-card card2">
+      <div class="fabric-preview">
+        <div class="fabric-3d">
+          <div class="f3d-base"></div>
+          <div class="f3d-layer"></div>
+          <div class="f3d-layer"></div>
+        </div>
+      </div>
+      <div class="product-info">
+        <div class="product-badge">✦ Macawis</div>
+        <div class="product-name">Baasto Buluug</div>
+        <div class="product-desc">Dhar dhaqanka Soomaalida, suuf miiran ah oo ku habboon maalin kasta.</div>
+        <div class="product-footer">
+          <div class="product-price">$45 <span>/ mitir</span></div>
+          <button class="add-btn">Dalbo</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3 -->
+    <div class="product-card card3">
+      <div class="fabric-preview">
+        <div class="fabric-3d">
+          <div class="f3d-base"></div>
+          <div class="f3d-layer"></div>
+          <div class="f3d-layer"></div>
+        </div>
+      </div>
+      <div class="product-info">
+        <div class="product-badge">✦ Shaash</div>
+        <div class="product-name">Xariir Guduudo ah</div>
+        <div class="product-desc">Shaash qaaliga ah oo leh midab guduudo ah, fudud oo doonaya.</div>
+        <div class="product-footer">
+          <div class="product-price">$60 <span>/ mitir</span></div>
+          <button class="add-btn">Dalbo</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4 -->
+    <div class="product-card card4">
+      <div class="fabric-preview">
+        <div class="fabric-3d">
+          <div class="f3d-base"></div>
+          <div class="f3d-layer"></div>
+          <div class="f3d-layer"></div>
+        </div>
+      </div>
+      <div class="product-info">
+        <div class="product-badge">✦ Garbisaar</div>
+        <div class="product-name">Dahabiga Xariirka</div>
+        <div class="product-desc">Garbisaar dahab ah oo khuseeysa xafladaha iyo ururrada muhiimka ah.</div>
+        <div class="product-footer">
+          <div class="product-price">$110 <span>/ mitir</span></div>
+          <button class="add-btn">Dalbo</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 5 -->
+    <div class="product-card card5">
+      <div class="fabric-preview">
+        <div class="fabric-3d">
+          <div class="f3d-base"></div>
+          <div class="f3d-layer"></div>
+          <div class="f3d-layer"></div>
+        </div>
+      </div>
+      <div class="product-info">
+        <div class="product-badge">✦ Baati</div>
+        <div class="product-name">Cagaar Suuf</div>
+        <div class="product-desc">Baati suuf ah oo midab cagaar ah, ku habboon fasaxa iyo safaraha.</div>
+        <div class="product-footer">
+          <div class="product-price">$38 <span>/ mitir</span></div>
+          <button class="add-btn">Dalbo</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 6 -->
+    <div class="product-card card6">
+      <div class="fabric-preview">
+        <div class="fabric-3d">
+          <div class="f3d-base"></div>
+          <div class="f3d-layer"></div>
+          <div class="f3d-layer"></div>
+        </div>
+      </div>
+      <div class="product-info">
+        <div class="product-badge">✦ Xidmo</div>
+        <div class="product-name">Bunni Dhalaalaya</div>
+        <div class="product-desc">Maro bunni ah oo leh dhalaalayo dabiici ah, qiimihiisu mudan yahay.</div>
+        <div class="product-footer">
+          <div class="product-price">$72 <span>/ mitir</span></div>
+          <button class="add-btn">Dalbo</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- WHY US -->
+<section class="why-section section" id="why">
+  <div class="section-header">
+    <p class="section-eyebrow">✦ Xiddigta Maryaha</p>
+    <h2 class="section-title">Maxaa Naga Gaar Dhiga?</h2>
+  </div>
+  <div class="why-grid">
+    <div class="why-item">
+      <span class="why-icon">🧵</span>
+      <div class="why-title">Tayo Sare</div>
+      <div class="why-text">Maryaheena waxaa la doortay gacmaha khibradda leh ee dunida oo dhan, tayo aan la kala dheelin.</div>
+    </div>
+    <div class="why-item">
+      <span class="why-icon">🚀</span>
+      <div class="why-title">Garasho Degdeg</div>
+      <div class="why-text">Gudaha magaalada 24 saac, meelaha kale 48-72 saac. Wax la garbo ah.</div>
+    </div>
+    <div class="why-item">
+      <span class="why-icon">💰</span>
+      <div class="why-title">Qiimo Caddaalad ah</div>
+      <div class="why-text">Tayo sare oo aan loo baahnayn lacag badan. Qiimaha suuqa ugu habboon.</div>
+    </div>
+    <div class="why-item">
+      <span class="why-icon">🎨</span>
+      <div class="why-title">500+ Nooc</div>
+      <div class="why-text">Xulashada ugu ballaaran — midabada, qaababka, iyo noocyada kala duwan oo dhan.</div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials" id="testimonials">
+  <div class="section-header">
+    <p class="section-eyebrow">✦ Macaamiisha</p>
+    <h2 class="section-title">Waxa ay Yidhaahdeen</h2>
+  </div>
+  <div class="testi-grid">
+    <div class="testi-card">
+      <div class="testi-quote">"</div>
+      <div class="testi-text">Maryaha Xiddigta waa kuwa ugu fiican Hargeisa. Tayo aad u sareysa iyo garasho degdeg ah. Weligay ka soo iibsanayaa!</div>
+      <div class="testi-author">
+        <div class="testi-avatar">F</div>
+        <div>
+          <div class="testi-name">Faadumo Cali</div>
+          <div class="testi-city">📍 Hargeisa</div>
+        </div>
+      </div>
+    </div>
+    <div class="testi-card">
+      <div class="testi-quote">"</div>
+      <div class="testi-text">Xariirka diricka ah ee aan halkaan ka iibsaday waxaa la igu ammaanay xafladda. Aad ayaan uga faraxsanahay.</div>
+      <div class="testi-author">
+        <div class="testi-avatar">H</div>
+        <div>
+          <div class="testi-name">Hodan Maxamed</div>
+          <div class="testi-city">📍 Berbera</div>
+        </div>
+      </div>
+    </div>
+    <div class="testi-card">
+      <div class="testi-quote">"</div>
+      <div class="testi-text">Ganacsiga ayaan ugu isticmaali jiray maryahooda. Qiimaha iyo tayada midba waa kulmaan. Ku taliyaa qof kasta!</div>
+      <div class="testi-author">
+        <div class="testi-avatar">A</div>
+        <div>
+          <div class="testi-name">Axmed Guure</div>
+          <div class="testi-city">📍 Burco</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact-section" id="contact">
+  <div class="contact-left">
+    <h2>Nala <em>Xiriir</em> Hadda</h2>
+    <p>Su'aalo ma qabtaa? Dalabka gaarka ah ma doonaysaa? Kooxdayada xirfadlayaashu waxay diyaar u yihiin inay kaa caawiyaan.</p>
+    <div class="contact-info">
+      <div class="contact-row"><span>📍</span><span>Xarunta Ganacsi, Hargeisa, Somaliland</span></div>
+      <div class="contact-row"><span>📞</span><span>+252 63 400 0000</span></div>
+      <div class="contact-row"><span>📧</span><span>info@xiddigtamaryaha.com</span></div>
+      <div class="contact-row"><span>🕐</span><span>Isniin–Sabtida: 8:00 AM – 6:00 PM</span></div>
+    </div>
+  </div>
+  <div class="contact-right">
+    <div class="contact-form">
+      <input type="text" placeholder="Magacaaga Buuxa">
+      <input type="tel" placeholder="Lambarka Telefoonka">
+      <input type="email" placeholder="Emaylkaaga">
+      <textarea placeholder="Farriin — nooca maryaha aad doonayso, tirada, iwm."></textarea>
+      <button class="btn-primary" style="width:100%;padding:1rem;font-size:0.95rem;">Soo Dir Dalabka ✦</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Xiddigta Maryaha ✦</div>
+  <div class="footer-links">
+    <a href="#products">Maryaha</a>
+    <a href="#why">Naga</a>
+    <a href="#testimonials">Macaamiisha</a>
+    <a href="#contact">Xiriir</a>
+  </div>
+  <div class="footer-copy">© 2025 Xiddigta Maryaha. Xuquuqda oo dhan way dhowrsantahay.</div>
+</footer>
+
+</body>
+</html>
